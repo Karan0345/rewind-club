@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Remove this line when the store is ready for search engines. -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f5b51b">
+  <meta name="description" content="Everyday clothes in bold prints drawn from Indian folk art, cut in vintage shapes.">
+  <title>Rewind Club | Clothes in Indian folk prints</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c4185c'/%3E%3Ccircle cx='10' cy='16' r='5' fill='%23f5b51b'/%3E%3Ccircle cx='22' cy='16' r='5' fill='%23f5b51b'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Shrikhand&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <button class="skip" id="skip">Skip to content</button>
+  <header class="header">
+    <a class="logo" href="#/">Rewind Club</a>
+    <nav class="wide" aria-label="Main"><a href="#/shop">Shop</a><a href="#/prints">The prints</a><a href="#/contact">Contact</a></nav>
+    <div class="tools">
+      <button class="icon" data-open="search" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg></button>
+      <button class="icon" data-open="cart" id="cart-button" aria-label="Bag"><svg viewBox="0 0 24 24"><path d="M4.500 8h15l1 12.500h-17zM8.500 8V6.500a3.500 3.500 0 0 1 7 0V8"/></svg><span id="count" hidden></span></button>
+      <button class="icon narrow" data-open="menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <footer class="footer">
+    <form data-demo="Newsletter signup is not connected yet."><h2>Hear about new prints first</h2>
+      <div><label class="sr" for="news">Email address</label><input id="news" type="email" placeholder="Email address" autocomplete="email" required><button class="button">Sign up</button></div></form>
+    <div class="footer-links"><nav aria-label="Footer"><a href="#/shop">Shop</a><a href="#/prints">The prints</a><a href="#/contact">Contact</a></nav><p>Demo store with sample products. Orders are not open yet.</p><p>© <span id="year"></span> Rewind Club</p></div>
+  </footer>
+
+  <dialog class="drawer" id="menu" aria-label="Menu"><button class="icon close" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    <nav aria-label="Menu"><a href="#/shop">Shop</a><a href="#/prints">The prints</a><a href="#/contact">Contact</a></nav></dialog>
+  <dialog class="drawer" id="cart" aria-label="Your bag"><button class="icon close" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button><div id="cart-body"></div></dialog>
+  <dialog class="search" id="search" aria-label="Search"><div class="search-bar"><input id="search-input" type="search" placeholder="Search clothes and prints" aria-label="Search clothes and prints" autocomplete="off" autofocus>
+    <button class="icon" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div id="results" class="grid" aria-live="polite"></div></dialog>
+  <div id="toast" role="status"></div>
+  <script src="art.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
