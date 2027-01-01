@@ -47,7 +47,10 @@ test('admin needs a password, and the setup link works once', async () => {
   cookie = ok.headers.get('set-cookie').split(';')[0]
   assert.equal((await call('POST', 'admin/setup', { key: 'link', password: 'another long password' })).status, 403)
   assert.equal((await call('GET', 'admin')).status, 200)
-  assert.equal((await call('PUT', 'admin/settings', {}, { Origin: 'https://evil.example' })).status, 403)
+  for (const from of ['https://evil.example', 'null', '']) assert.equal((await call('PUT', 'admin/settings', {}, { Origin: from })).status, 403, from)
+  assert.equal((await call('POST', 'quote', {}, { Origin: 'https://evil.example' })).status, 403)
+  // The phone app sends no origin, and gets as far as the bag check.
+  assert.equal((await call('POST', 'quote', {}, { Origin: '' })).body.error, 'Your bag is empty.')
 })
 test('guessing passwords gets blocked', async () => {
   let last

@@ -67,8 +67,10 @@ export default async function handler(req, res) {
       res.setHeader('Location', `/#/order/${order}`)
       return res.end()
     }
-    // Changes are only accepted from this site's own pages.
-    if (req.method !== 'GET' && new URL(req.headers.origin || 'http://none').host !== host) throw new shop.Problem('That request came from another site.', 403)
+    // Browsers always say which site a change comes from, and only this one may make them. The phone
+    // app sends nothing, which is fine for customers' actions: they don't rely on being signed in.
+    const from = req.headers.origin || (path.startsWith('admin') ? 'http://none' : site)
+    if (req.method !== 'GET' && (!URL.canParse(from) || new URL(from).host !== host)) throw new shop.Problem('That request came from another site.', 403)
     if (PUBLIC[name]) return send(200, await PUBLIC[name](request))
     if (SIGN_IN[name]) { keep(await SIGN_IN[name](request.json(), request.ip), 1209600); return send(200, {}) }
     if (!path.startsWith('admin')) throw new shop.Problem('Not found.', 404)

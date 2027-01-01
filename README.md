@@ -5,6 +5,7 @@ A clothing store with its own admin. The shop mixes Indian folk art with vintage
 - **Shop:** plain HTML, CSS and JavaScript. `art.js` draws the prints and garments, `rack.js` runs the clothes rack, `app.js` the pages, bag and checkout.
 - **Admin:** `/admin`, in `admin.html`, `admin.js` and `admin.css`. Orders, products, photos, stock, discounts, messages and settings.
 - **Server:** `api/`, one Vercel function using a Neon Postgres database.
+- **Android app:** `mobile/`, which has its own README.
 
 ## Running it
 

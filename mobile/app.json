@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Rewind Club",
+    "slug": "rewind-club",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "scheme": "rewindclub",
+    "backgroundColor": "#e3efe9",
+    "android": {
+      "package": "store.rewindclub.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#c4185c",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "blockedPermissions": ["android.permission.RECORD_AUDIO", "android.permission.CAMERA"]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "expo-image",
+      "expo-font",
+      "expo-web-browser",
+      ["expo-splash-screen", { "backgroundColor": "#f5b51b", "image": "./assets/splash-icon.png", "imageWidth": 180, "resizeMode": "contain" }],
+      ["expo-image-picker", { "photosPermission": "Rewind Club uses the photo you choose for a custom print request.", "cameraPermission": false, "microphonePermission": false }]
+    ],
+    "experiments": { "typedRoutes": true },
+    "owner": "karan0345"
+  }
+}
