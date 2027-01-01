@@ -5,6 +5,7 @@ const SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL']
 const PRODUCTS = [
   { id: 'camp-shirt', name: 'Camp collar shirt', type: 'Tops', shape: 'shirt', print: 'fish', price: 1899, about: 'A boxy short-sleeved shirt with an open collar, cut like the ones in your father’s college photos.' },
   { id: 'wide-trousers', name: 'Wide-leg trousers', type: 'Bottoms', shape: 'trousers', print: 'star', price: 2299, about: 'High-waisted and pleated, with a straight wide leg and a plain band at the hem.' },
+  { id: 'bell-bottoms', name: 'Bell bottoms', type: 'Bottoms', shape: 'flares', print: 'feather', price: 2499, about: 'Close at the knee and wide at the ankle, the way film heroes wore them in the seventies.' },
   { id: 'bomber', name: 'Bomber jacket', type: 'Layers', shape: 'bomber', print: 'feather', price: 3999, about: 'A zip-up bomber printed all over, with ribbed collar, cuffs and hem in a contrast colour.' },
   { id: 'long-kurta', name: 'Long kurta', type: 'Tops', shape: 'kurta', print: 'dance', price: 2199, about: 'A straight kurta with side slits, a band collar and a plain buttoned placket.' },
   { id: 'sash-dress', name: 'Sash dress', type: 'Dresses', shape: 'dress', print: 'fish', price: 2999, about: 'A sleeveless V-neck dress that ties at the waist and flares to a bordered hem.' },
@@ -68,12 +69,12 @@ function home() {
     <section class="hero"><div class="hero-copy"><h1>Old tunes, new clothes</h1>
       <p>Everyday clothes in bold prints drawn from Indian folk art, cut in shapes from the mixtape years.</p>
       <a class="button" href="#/shop">Shop all clothes</a></div>${CASSETTE}</section>
+    ${rackHTML()}
     <section class="strips" aria-labelledby="strips-title"><h2 id="strips-title">Start with a print</h2>
       <div>${Object.entries(PRINTS).map(([id, p]) => `<a href="#/shop/${id}"><svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#p-${id})"/></svg><span><b>${p.name}</b>${p.plain}</span></a>`).join('')}</div></section>
-    <section class="picks"><div class="section-head"><h2>Wear it four ways</h2><p>Every piece comes in all four prints. Pick a shape and change the cloth.</p></div>
-      <div class="grid">${['camp-shirt', 'bomber', 'long-kurta', 'wide-trousers'].map((id) => card(find(id))).join('')}</div></section>
     <section class="mixtape"></section>`
   drawSide('A')
+  startRack()
 }
 function drawSide(side) {
   const s = SIDES[side]

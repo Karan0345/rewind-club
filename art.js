@@ -1,4 +1,4 @@
-// All artwork is drawn here: four folk prints, eight garments and the cassette.
+// All artwork is drawn here: four folk prints, nine garments and the cassette.
 const INK = '#1b1d45', PINK = '#c4185c', TEAL = '#0d6a68', GOLD = '#f5b51b', LIME = '#e3efe9', MADDER = '#9b2a22', WHITE = '#fffdf6'
 
 const PRINTS = {
@@ -57,6 +57,8 @@ const GARMENTS = {
     <path fill="none" d="M108 220 118 134M292 220 282 134M130 290 156 330M270 290 244 330M120 386V412M144 386V412M168 386V412M232 386V412M256 386V412M280 386V412"/><path stroke="${GOLD}" stroke-width="7" d="M200 84V414"/>`,
   trousers: (f, t) => `<path fill="${f}" d="M122 58H278L322 444H216L200 190 184 444H78Z"/>
     <path fill="${t}" d="M122 40H278V68H122ZM80 422 78 444H184L186 422ZM320 422 322 444H216L214 422Z"/><path fill="none" d="M200 68V190M160 68 156 150M240 68 244 150M124 100 148 76M276 100 252 76"/>${BUTTONS(200, [54])}`,
+  flares: (f, t) => `<path fill="${f}" d="M122 58H278Q284 160 270 250 300 350 346 446H222Q216 320 200 190 184 320 178 446H54Q100 350 130 250 116 160 122 58Z"/>
+    <path fill="${t}" d="M122 40H278V68H122ZM64 424H180L178 446H54ZM336 424H220L222 446H346Z"/><path fill="none" d="M200 68V190M124 100 148 76M276 100 252 76M134 250 156 246M266 250 244 246"/>${BUTTONS(200, [54])}`,
   skirt: (f, t) => `<path fill="${f}" d="M144 66H256Q300 220 356 408 200 450 44 408 100 220 144 66Z"/>
     <path fill="${t}" d="M142 46H258V72H142ZM52 382Q200 424 348 382L356 408Q200 450 44 408Z"/><path fill="none" d="M172 72Q152 240 122 398M200 72V412M228 72Q248 240 278 398"/>`,
   dress: (f, t) => `<path fill="${f}" d="M152 34 140 140Q132 180 148 200 104 320 66 432 200 464 334 432 296 320 252 200 268 180 260 140L248 34H230Q200 120 170 34Z"/>
