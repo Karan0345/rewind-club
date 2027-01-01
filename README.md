@@ -1,30 +1,27 @@
 # Rewind Club
 
-A clothing store front end that mixes Indian folk art with vintage retro shapes. Plain HTML, CSS and JavaScript, with no build step.
+A clothing store with its own admin. The shop mixes Indian folk art with vintage retro shapes.
 
-Products and prices are samples until Shopify has matching products.
+- **Shop:** plain HTML, CSS and JavaScript. `art.js` draws the prints and garments, `rack.js` runs the clothes rack, `app.js` the pages, bag and checkout.
+- **Admin:** `/admin`, in `admin.html`, `admin.js` and `admin.css`. Orders, products, photos, stock, discounts, messages and settings.
+- **Server:** `api/`, one Vercel function using a Neon Postgres database.
 
-## Opening orders
+## Running it
 
-Checkout uses Shopify's public Storefront API, so there are no secret keys here. It turns on by itself when:
+    npm install
+    DATABASE_URL=postgres://... SITE=http://127.0.0.1:4181 node scripts/setup.mjs
+    DATABASE_URL=postgres://... npm run dev
 
-1. Shopify has products whose handles match the ids in `app.js`, with the options Print (Machhli, Tarpa, Sitara, Morpankh) and Size
-2. Shopify's primary domain is no longer rewindclub.store, for example checkout.rewindclub.store
-3. A payment provider is set up in Shopify
+The tests wipe the database they use, so they refuse to run on anything but a local one:
 
-Shopify's prices and stock then replace the samples. Account links appear after step 2.
+    DATABASE_URL=postgres://127.0.0.1:55432/postgres npm test
 
-The contact and custom print forms open the customer's own email app.
+## Forgotten admin password
 
-## Files
+With `.env.local` pulled from Vercel, `npm run setup` prints a new one-time link. It never changes products or orders.
 
-- `art.js` draws the four prints, nine garments and the cassette as SVG
-- `rack.js` runs the two-rail clothes rack on the home page
-- `app.js` holds the products, pages, bag and search
-- `style.css` holds the design
+## Online payments
 
-`vercel.json` sends the old Shopify store's links to the matching pages here.
-
-Open `index.html` in a browser to run it.
+Add `PAYU_MERCHANT_KEY`, `PAYU_MERCHANT_SALT` and `PAYU_MODE` (`test` or `live`) in Vercel, redeploy, then turn PayU on in the admin's settings. In PayU, set the webhook for successful and failed payments to `https://rewindclub.store/api/payu`.
 
 The prints are original drawings inspired by Mithila, Warli, ajrakh and truck art. They are not the work of artisans from those traditions.

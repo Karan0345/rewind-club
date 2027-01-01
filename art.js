@@ -68,8 +68,12 @@ const GARMENTS = {
   dupatta: (f, t) => `<path fill="none" d="${range(7, (i) => `M${214 + i * 16} 408v22`)}"/><path fill="${f}" d="M206 74H316V408H206Z"/><path fill="${t}" d="M206 372H316V408H206Z"/><path fill="none" d="M274 74V372"/>
     <path fill="none" d="${range(10, (i) => `M${98 + i * 14} 440v24`)}"/><path fill="${f}" d="M92 44H232V440H92Z"/><path fill="${t}" d="M92 400H232V440H92Z"/><path fill="none" d="M138 44V400M184 44V400"/>`,
 }
+// A product with no choice of print is drawn plain.
+const PLAIN = { name: '', plain: '', tile: '#a5d0cf', trim: TEAL, note: '' }
+const look = (print) => PRINTS[print] || PLAIN
+const fabric = (print) => (PRINTS[print] ? `url(#p-${print})` : LIME)
 const garment = (shape, print, label = '') => `<svg class="garment" viewBox="0 0 400 480" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>
-  <g stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${GARMENTS[shape](`url(#p-${print})`, PRINTS[print].trim)}</g></svg>`
+  <g stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${GARMENTS[shape || 'tee'](fabric(print), look(print).trim)}</g></svg>`
 
 const teeth = (n, step, x, y, h, fill) => `<path fill="${fill}" d="${range(n, (i) => `M${x + i * step} ${y + h}l${step / 2}-${h}l${step / 2} ${h}Z`)}"/>`
 const reel = (x) => `<g transform="translate(${x} 222)"><circle r="64" fill="#6b2b22"/><g class="reel"><g class="reel-in">

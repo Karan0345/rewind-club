@@ -103,7 +103,7 @@ main:focus { outline: 0; }
 .ticker span { padding-right: 64px; }
 @keyframes ticker { to { transform: translateX(-50%); } }
 .kinds { padding: 88px var(--edge) 0; }
-.kinds > div { display: grid; grid-template-columns: repeat(4, 1fr); margin: 32px calc(-1 * var(--edge)) 0; }
+.kinds > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); margin: 32px calc(-1 * var(--edge)) 0; }
 .kinds a { display: grid; grid-template-rows: 300px auto; gap: 20px; padding: 32px 24px 22px; background: var(--tile); }
 .kinds .garment { transition: transform .250s ease-out; transform-origin: top; }
 .kinds a:hover .garment { transform: rotate(-4deg); }
@@ -311,3 +311,51 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 /* The indigo mixtape and full-width stories meet the footer directly */
 main:has(> .custom-promo:last-child) + .footer, main:has(> .stories:last-child) + .footer { margin-top: 0; }
+
+/* Photos, checkout and orders */
+.garment.photo { object-fit: contain; }
+.tile:has(> .photo) { padding: 0; }
+.tile > .photo { object-fit: cover; }
+.product .tile > .photo { object-fit: contain; }
+.product .about { white-space: pre-line; }
+.gallery { grid-column: 1; display: flex; flex-wrap: wrap; gap: 8px; padding: 12px var(--edge) 0; }
+.gallery button { width: 72px; height: 86px; }
+.gallery img { width: 100%; height: 100%; object-fit: cover; }
+.gallery [aria-pressed=true] { outline: 3px solid var(--ink); outline-offset: 2px; }
+.product form { grid-column: 2; grid-row: 1 / span 2; }
+.problem { margin: 0; color: #a5123f; font-weight: 600; }
+.problem:empty { display: none; }
+.checkout { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); min-height: 70vh; }
+.checkout > form { display: grid; gap: 28px; align-content: start; max-width: 720px; padding: 56px var(--edge); }
+.checkout fieldset { display: grid; gap: 16px; }
+.checkout legend { margin-bottom: 14px; font-size: 21px; font-weight: 600; }
+.checkout label:not(.way) { display: grid; gap: 6px; font-weight: 500; }
+.checkout input:not([type=radio]), .checkout textarea, .checkout select { width: 100%; padding: 12px 14px 10px; border: 2px solid var(--ink); border-radius: 6px; background: var(--white); font-weight: 400; resize: vertical; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.way span { display: block; padding: 14px 16px 12px; border: 2px solid var(--ink); border-radius: 6px; }
+.way :checked + span { background: var(--gold); font-weight: 600; }
+.way + .way { margin-top: -6px; }
+.checkout .button { justify-self: start; }
+.button:disabled { opacity: .550; cursor: default; }
+.checkout aside { padding: 56px var(--edge); background: #a5d0cf; }
+.checkout aside h2 { font-size: 30px; }
+#code { display: flex; align-items: end; gap: 16px; margin: 22px 0 12px; }
+#code label { flex: 1; }
+#code .text-link { padding-bottom: 12px; }
+.items { margin: 20px 0; list-style: none; }
+.items li { display: flex; justify-content: space-between; gap: 20px; padding: 12px 0 10px; border-bottom: 1px solid rgb(27 29 69 / .250); }
+.items small { font-size: 16px; }
+.sums { display: grid; grid-template-columns: 1fr auto; gap: 6px 20px; margin: 16px 0; }
+.sums dd { margin: 0; text-align: right; }
+.sums .all { padding-top: 8px; font-size: 21px; font-weight: 600; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); margin: 32px 0 24px; list-style: none; }
+.steps li { padding-top: 12px; border-top: 6px solid rgb(27 29 69 / .180); }
+.steps .done { border-color: var(--teal); font-weight: 600; }
+#cart-body .total + .button { width: 100%; }
+@media (max-width: 860px) {
+  .product form, .gallery { grid-column: 1; grid-row: auto; }
+  .checkout { grid-template-columns: 1fr; }
+  .checkout > form, .checkout aside { padding-block: 40px; }
+  .checkout aside { order: -1; }
+  .kinds > div { grid-template-columns: 1fr 1fr; }
+}

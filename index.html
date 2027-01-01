@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Shrikhand&display=swap">
+  <link rel="preload" href="/api/catalogue" as="fetch" crossorigin="anonymous">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -21,7 +22,6 @@
     <nav class="wide" aria-label="Main"><a href="#/shop">Shop</a><a href="#/prints">The prints</a><a href="#/custom">Custom prints</a></nav>
     <div class="tools">
       <button class="icon" data-open="search" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg></button>
-      <a class="icon wide" data-account hidden href="https://shopify.com/77938852003/account" aria-label="Your account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20.500c0-4 3-6.500 8-6.500s8 2.500 8 6.500z"/></svg></a>
       <button class="icon" data-open="cart" id="cart-button" aria-label="Bag"><svg viewBox="0 0 24 24"><path d="M4.500 8h15l1 12.500h-17zM8.500 8V6.500a3.500 3.500 0 0 1 7 0V8"/></svg><span id="count" hidden></span></button>
       <button class="icon narrow" data-open="menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
     </div>
@@ -30,15 +30,15 @@
   <footer class="footer">
     <h2>Old tunes, new clothes</h2>
     <div class="footer-cols">
-      <nav aria-label="Shop"><b>Shop</b><a href="#/shop">All clothes</a><a href="#/shop/tops">Tops</a><a href="#/shop/bottoms">Bottoms</a><a href="#/shop/layers">Layers</a><a href="#/shop/dresses">Dresses</a></nav>
+      <nav aria-label="Shop" id="shop-types"></nav>
       <nav aria-label="More"><b>More</b><a href="#/prints">The prints</a><a href="#/custom">Custom prints</a><button data-open="guide">Size guide</button></nav>
-      <nav aria-label="Help"><b>Help</b><a data-account hidden href="https://shopify.com/77938852003/account">Your orders</a><a href="#/shipping">Shipping</a><a href="#/returns">Returns</a><a href="#/contact">Contact</a><a href="#/privacy">Privacy</a></nav>
+      <nav aria-label="Help"><b>Help</b><a href="#/track">Track your order</a><a href="#/shipping">Shipping</a><a href="#/returns">Returns</a><a href="#/contact">Contact</a><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a></nav>
     </div>
-    <div class="footer-links"><p id="demo-note">Demo store with sample products. Orders are not open yet.</p><p>© <span id="year"></span> Rewind Club</p></div>
+    <div class="footer-links"><p id="demo-note">Orders are not open yet. Products and prices are samples.</p><p>© <span id="year"></span> Rewind Club</p></div>
   </footer>
 
   <dialog class="drawer" id="menu" aria-label="Menu"><button class="icon close" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
-    <nav aria-label="Menu"><a href="#/shop">Shop</a><a href="#/prints">The prints</a><a href="#/custom">Custom prints</a><a data-account hidden href="https://shopify.com/77938852003/account">Your account</a><a href="#/contact">Contact</a></nav></dialog>
+    <nav aria-label="Menu"><a href="#/shop">Shop</a><a href="#/prints">The prints</a><a href="#/custom">Custom prints</a><a href="#/track">Track your order</a><a href="#/contact">Contact</a></nav></dialog>
   <dialog class="drawer" id="cart" aria-label="Your bag"><button class="icon close" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button><div id="cart-body"></div></dialog>
   <dialog class="search" id="search" aria-label="Search"><div class="search-bar"><input id="search-input" type="search" placeholder="Search clothes and prints" aria-label="Search clothes and prints" autocomplete="off" autofocus>
     <button class="icon" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div id="results" class="grid" aria-live="polite"></div></dialog>

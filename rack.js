@@ -1,10 +1,15 @@
 // The two-rail rack on the home page, after the Karme Club one. Clothes hang
 // edge-on; the piece under the mouse, or under a finger, turns to face you.
 // Click it for a close-up, to change the print, pick a size and add it to the bag.
-const RAILS = [
-  { label: 'Shirts and tees', start: 2, pieces: [['camp-shirt', 'fish'], ['medallion-tee', 'star'], ['camp-shirt', 'feather'], ['medallion-tee', 'dance'], ['camp-shirt', 'star'], ['medallion-tee', 'fish'], ['camp-shirt', 'dance'], ['medallion-tee', 'feather']] },
-  { label: 'Pants', start: 5, pieces: [['wide-trousers', 'star'], ['bell-bottoms', 'feather'], ['wide-trousers', 'dance'], ['bell-bottoms', 'fish'], ['wide-trousers', 'feather'], ['bell-bottoms', 'star'], ['wide-trousers', 'fish'], ['bell-bottoms', 'dance']] },
-]
+// The admin chooses which products hang on which rail. Each one hangs in
+// several prints, taking turns, up to eight pieces a rail.
+function rails() {
+  return [['top', 'Shirts and tees', 2], ['bottom', 'Pants', 5]].map(([rail, label, start]) => {
+    const all = PRODUCTS.filter((p) => p.rail === rail), pieces = []
+    for (let k = 0; k < 4; k++) for (const p of all) if (k < (p.prints.length || 1)) pieces.push([p.id, p.prints[k] || 'plain'])
+    return { label, start: Math.min(start, pieces.length - 1), pieces: pieces.slice(0, 8) }
+  }).filter((r) => r.pieces.length)
+}
 const TURN = 62 // how far an edge-on piece is turned away, in degrees
 const TALL = 540 / 400 // a hanging piece's height over its width
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v))
@@ -14,23 +19,25 @@ const HANGERS = {
   pants: 'M200 24V4M200 4Q200-8 212-12A21 21 0 1 0 180-32M128 24H272',
 }
 const hangingSVG = (art, name) => `<svg class="${name}" viewBox="0 -60 400 540" aria-hidden="true"><g stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${art}</g></svg>`
-function cloth(shape, print) {
+function cloth(p, print) {
+  const shape = p.shape
+  if (!shape) return hangingSVG(`<path fill="none" stroke-width="6" d="${HANGERS.shirt}"/><image href="${photo(p.photos[0])}" x="40" y="56" width="320" height="400" preserveAspectRatio="xMidYMin"/>`, 'cloth')
   const pants = shape === 'trousers' || shape === 'flares'
   const clips = pants ? `<path fill="${GOLD}" d="M134 16H154V52H134ZM246 16H266V52H246Z"/>` : ''
-  return hangingSVG(`<path fill="none" stroke-width="6" d="${HANGERS[pants ? 'pants' : 'shirt']}"/>${GARMENTS[shape](`url(#p-${print})`, PRINTS[print].trim)}${clips}`, 'cloth')
+  return hangingSVG(`<path fill="none" stroke-width="6" d="${HANGERS[pants ? 'pants' : 'shirt']}"/>${GARMENTS[shape](fabric(print), look(print).trim)}${clips}`, 'cloth')
 }
 // The plain copy behind gives a turned piece some thickness.
-const hanging = (shape, print) => hangingSVG(GARMENTS[shape]('', ''), 'lining') + cloth(shape, print)
+const hanging = (p, print) => (p.shape ? hangingSVG(GARMENTS[p.shape]('', ''), 'lining') : '') + cloth(p, print)
 
 // Only one close-up is open at a time.
 let shutOpen = null
 
-const rackHTML = () => `<section class="rack" aria-labelledby="rack-title">
-  <div class="section-head"><h2 id="rack-title">Flick through the rack</h2><p>Every piece comes in all four prints, so nothing has to match.</p></div>
-  ${RAILS.map(({ label, pieces }, r) => `<div class="rail" data-rail="${r}"><h3>${label}</h3>
+const rackHTML = () => !rails().length ? '' : `<section class="rack" aria-labelledby="rack-title">
+  <div class="section-head"><h2 id="rack-title">Flick through the rack</h2><p>Turn a piece round, then bring it closer to change its print or pick a size.</p></div>
+  ${rails().map(({ label, pieces }, r) => `<div class="rail" data-rail="${r}"><h3>${label}</h3>
     <div class="rail-stage" tabindex="0" role="group" aria-label="${label}. Use the left and right arrow keys to move along the rail and Enter for a close-up.">
       <div class="rail-bar"></div>
-      ${pieces.map(([id, print]) => { const p = find(id); return `<a class="piece" href="${link(p, print)}" tabindex="-1" draggable="false" aria-label="${describe(p, print)}">${hanging(p.shape, print)}</a>` }).join('')}
+      ${pieces.map(([id, print]) => { const p = find(id); return `<a class="piece" href="${link(p, print)}" tabindex="-1" draggable="false" aria-label="${esc(describe(p, print))}">${hanging(p, print)}</a>` }).join('')}
       <span class="rail-cursor" aria-hidden="true">View</span></div>
     <button class="rail-arrow back" data-act="back" data-key="back" aria-label="Previous piece"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
     <button class="rail-arrow next" data-act="next" data-key="next" aria-label="Next piece"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
@@ -38,7 +45,7 @@ const rackHTML = () => `<section class="rack" aria-labelledby="rack-title">
 
 function startRack() {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-  document.querySelectorAll('.rail').forEach((rail) => startRail(rail, RAILS[rail.dataset.rail], still))
+  document.querySelectorAll('.rail').forEach((rail) => startRail(rail, rails()[rail.dataset.rail], still))
 }
 
 function startRail(rail, { pieces, start }, still) {
@@ -61,19 +68,19 @@ function startRail(rail, { pieces, start }, still) {
     const key = rail.contains(document.activeElement) && document.activeElement.dataset.key
     stage.querySelector('.tags')?.remove()
     if (!close) {
-      caption.innerHTML = `<p><b>${p.name}</b> ${PRINTS[print].name} print, ${money(priceOf(p, print))}</p><button class="button" data-act="open" data-key="open">Pick a size</button>`
+      caption.innerHTML = `<p><b>${esc(p.name)}</b> ${PRINTS[print] ? printName(print) + ', ' : ''}${money(p.price)}</p><button class="button" data-act="open" data-key="open">Pick a size</button>`
     } else {
       if (sizesOf(p).length === 1) size = sizesOf(p)[0]
-      const tags = `<div class="tags" role="group" aria-label="Print">${Object.entries(PRINTS).map(([x, { name }], i) => `<button data-act="print" data-key="${x}" data-print="${x}" aria-pressed="${x === print}" style="--i:${i}"><svg viewBox="0 0 90 90" aria-hidden="true"><rect width="90" height="90" fill="url(#p-${x})"/></svg>${name}</button>`).join('')}</div>`
-      caption.innerHTML = `${wide.matches ? '' : tags}<p><b>${p.name}</b> ${money(priceOf(p, print, size))}</p>
-        <div class="size-row" role="group" aria-label="Size">${sizesOf(p).map((s) => `<button data-act="size" data-key="s${s}" data-pick="${s}" aria-pressed="${s === size}" ${soldOut(p, print, s) ? 'disabled' : ''}>${s}</button>`).join('')}</div>
+      const tags = `<div class="tags" role="group" aria-label="Print">${printsOf(p).map(([x, { name }], i) => `<button data-act="print" data-key="${x}" data-print="${x}" aria-pressed="${x === print}" style="--i:${i}"><svg viewBox="0 0 90 90" aria-hidden="true"><rect width="90" height="90" fill="url(#p-${x})"/></svg>${name}</button>`).join('')}</div>`
+      caption.innerHTML = `${wide.matches ? '' : tags}<p><b>${esc(p.name)}</b> ${money(p.price)}</p>
+        <div class="size-row" role="group" aria-label="Size">${sizesOf(p).map((s) => `<button data-act="size" data-key="s${esc(s)}" data-pick="${esc(s)}" aria-pressed="${s === size}" ${soldOut(p, print, s) ? 'disabled' : ''}>${esc(s)}</button>`).join('')}</div>
         <div class="close-actions"><button class="button" data-act="add" data-key="add">Add to bag</button><a class="text-link" href="${link(p, print)}">Full details</a><button class="text-link" data-open="guide">Size guide</button><button class="text-link" data-act="shut" data-key="shut">Back to the rack</button></div>
         <p class="close-note" role="status">${note}</p>`
       if (wide.matches) stage.insertAdjacentHTML('beforeend', tags)
     }
     rail.querySelector('.back').disabled = target === 0
     rail.querySelector('.next').disabled = target === n - 1
-    if (key) rail.querySelector(`[data-key="${key}"]`)?.focus({ preventScroll: true })
+    if (key) rail.querySelector(`[data-key="${CSS.escape(key)}"]`)?.focus({ preventScroll: true })
   }
   const setHeight = () => (stage.style.height = unit * (close ? lay.close : lay.front) * TALL + 14 + 'px')
   function openUp(i = target) {
@@ -108,7 +115,7 @@ function startRail(rail, { pieces, start }, still) {
     node.href = link(p, print)
     node.setAttribute('aria-label', describe(p, print))
     const before = node.querySelector('.cloth')
-    before.insertAdjacentHTML('afterend', cloth(p.shape, print))
+    before.insertAdjacentHTML('afterend', cloth(p, print))
     before.classList.add('leaving')
     const wipe = before.nextElementSibling.animate([{ clipPath: 'inset(100% -20% 0 -20%)' }, { clipPath: 'inset(-5% -20% -5% -20%)' }], { duration: still ? 0 : 550, easing: 'cubic-bezier(.22,1,.36,1)' })
     wipe.onfinish = wipe.oncancel = () => before.remove()
