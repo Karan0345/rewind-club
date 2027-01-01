@@ -1,0 +1,49 @@
+{
+  "redirects": [
+    {
+      "source": "/collections",
+      "destination": "/#/shop",
+      "permanent": false
+    },
+    {
+      "source": "/collections/:path*",
+      "destination": "/#/shop",
+      "permanent": false
+    },
+    {
+      "source": "/products/:path*",
+      "destination": "/#/shop",
+      "permanent": false
+    },
+    {
+      "source": "/pages/contact",
+      "destination": "/#/contact",
+      "permanent": false
+    },
+    {
+      "source": "/policies/privacy-policy",
+      "destination": "/#/privacy",
+      "permanent": false
+    },
+    {
+      "source": "/policies/refund-policy",
+      "destination": "/#/returns",
+      "permanent": false
+    },
+    {
+      "source": "/policies/shipping-policy",
+      "destination": "/#/shipping",
+      "permanent": false
+    },
+    {
+      "source": "/cart",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/search",
+      "destination": "/#/shop",
+      "permanent": false
+    }
+  ]
+}
